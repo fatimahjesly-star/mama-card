@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>A Letter to My Mama</title>
+<meta name="claude:search" content="A Mother's Day love letter website from Cici to her mama. Open an envelope, read a handwritten-style letter on vintage paper, and see roses, falling petals and optional music. Soft ivory and dusty rose.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@500;600&family=Parisienne&display=swap">
+<style>
+/* layout: four full chapters, one centred column; the letter sheet is the widest, richest object */
+:root{
+ --ivory:#fbf6ec;--cream:#f4e9d8;--blush:#f0d3d0;--rose:#b9737a;--deep:#8e4f59;--brown:#6b5047;--leaf:#8d9477;
+ --display:'Cormorant Garamond',Georgia,serif;--hand:'Dancing Script','Segoe Script',cursive;--script:'Parisienne','Dancing Script',cursive;
+ color-scheme:light}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--brown);font:500 1.2rem/1.6 var(--display);overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;z-index:40;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+section{position:relative;box-sizing:border-box;min-height:92vh;min-height:92svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ padding-block:4.5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-weight:500;margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(2.5rem,8vw,4.6rem);max-width:13em;color:var(--deep)}
+.script{font-family:var(--script);color:var(--rose);font-size:clamp(1.6rem,5vw,2.1rem);margin:0}
+.sub{font-style:italic;font-size:1.35rem;margin:.9rem 0 1.8rem}
+#home{background:radial-gradient(ellipse at 50% 40%,var(--ivory) 30%,var(--blush) 130%)}
+#home::before,#end::before{content:"";position:absolute;inset:14px;border:1px solid var(--rose);outline:1px solid var(--rose);outline-offset:4px;opacity:.35;pointer-events:none}
+.corner{position:absolute;width:clamp(100px,26vw,230px);pointer-events:none}
+.tl{top:0;left:0}.br{bottom:0;right:0;transform:rotate(180deg)}
+button{font:600 1.15rem var(--display);cursor:pointer;color:var(--ivory);background:var(--deep);border:1px solid var(--deep);border-radius:40px;padding:.75rem 2rem;box-shadow:0 8px 22px #8e4f5940;transition:transform .3s,background .3s}
+button:hover{transform:translateY(-2px);background:var(--brown)}
+button:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+/* envelope */
+.env{position:relative;width:min(270px,70vw);aspect-ratio:8/5;margin:2.8rem 0 2rem;perspective:800px}
+.env div{position:absolute;inset:0}
+.back{background:#d9a9a8;border-radius:6px;box-shadow:0 16px 34px #6b504733}
+.env .note{inset:8% 7%;background:var(--ivory);transition:transform .9s .5s ease;font-family:var(--script);color:var(--deep);font-size:1.5rem;padding-top:.4rem}
+.front{background:var(--blush);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:6px}
+.flap{background:#e6bdbb;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .7s ease,z-index 0s .35s;z-index:2}
+.env .seal{inset:auto;left:calc(50% - 25px);top:calc(60% - 30px);width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b9737a,#7d3f4a);color:var(--blush);display:grid;place-items:center;z-index:3;transition:opacity .3s;box-shadow:0 3px 8px #0004}
+.open .flap{transform:rotateX(180deg);z-index:0}.open .note{transform:translateY(-48%)}.env.open .seal{opacity:0}
+/* letter */
+#letter{background:var(--cream)}
+.sheet{position:relative;box-sizing:border-box;width:100%;max-width:700px;text-align:left;margin-top:2rem;padding:clamp(2.6rem,8vw,4.5rem) clamp(1.3rem,7vw,4.5rem);
+ background:radial-gradient(ellipse at center,#fdf8ee 55%,#f1dfc2 100%);box-shadow:0 2px 3px #6b504726,0 26px 50px #6b504733,inset 0 0 60px #a9805233;border-radius:3px}
+.sheet::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;transform:translateX(-50%) rotate(-3deg);background:#f0d3d0cc}
+.sheet.unfold{animation:unfold 1.3s ease}
+@keyframes unfold{from{transform:perspective(900px) rotateX(-55deg) translateY(40px);opacity:.2;transform-origin:top}to{transform:none;opacity:1;transform-origin:top}}
+#words{font:500 1.35rem/1.9 var(--hand);white-space:pre-wrap;overflow-wrap:break-word;color:#5a4038}
+.serif #words{font:500 1.3rem/1.8 var(--display)}
+.waiting{opacity:.7;text-align:center}
+.plain{background:none;color:var(--deep);box-shadow:none;font-size:1rem;padding:.4rem 1.1rem;margin-top:1.4rem;border-color:var(--rose)}
+.plain:hover{color:var(--ivory)}
+.sheet>svg{display:block;width:80px;margin:1.5rem 0 0 auto}
+/* reminder + end */
+#reminder{background:linear-gradient(var(--ivory),var(--blush))}
+blockquote{margin:0;max-width:15em;font-style:italic;font-size:clamp(2rem,6.5vw,3.2rem);line-height:1.3;color:var(--deep);text-wrap:balance}
+#bouquet{width:min(360px,90%);margin-top:2rem}
+#end{background:radial-gradient(ellipse at 50% 60%,var(--ivory),var(--cream))}
+#end h2{font-size:clamp(2.2rem,7vw,3.6rem);color:var(--deep);max-width:12em}
+.sign{font-family:var(--script);font-size:clamp(2rem,7vw,2.8rem);line-height:1.5;color:var(--rose);margin:2rem 0}
+.fab{position:fixed;z-index:50;right:max(14px,env(safe-area-inset-right,0px));width:48px;height:48px;padding:0;border-radius:50%;font-size:1.3rem}
+#music{top:calc(14px + env(safe-area-inset-top,0px))}
+#top{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+#music[aria-pressed=false]{background:var(--ivory);color:var(--deep)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.sway{animation:sway 7s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}canvas{display:none}}
+</style>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+<button id="music" class="fab" aria-pressed="false" aria-label="Play background music" title="Music">♫</button>
+<button id="top" class="fab" aria-label="Back to top" title="Back to top" hidden>↑</button>
+
+<main>
+<section id="home">
+ <svg class="corner tl" viewBox="0 0 200 200" aria-hidden="true"></svg>
+ <svg class="corner br" viewBox="0 0 200 200" aria-hidden="true"></svg>
+ <p class="script">A Letter to My Mama</p>
+ <p style="margin:.2rem 0 1.6rem;font-style:italic">A little piece of my heart, made just for you.</p>
+ <h1>Happy Mother's Day, Mama 🤍</h1>
+ <p class="sub">There's something I've been wanting to tell you...</p>
+ <div class="env" id="env" aria-hidden="true"><div class="back"></div><div class="note">for Mama</div><div class="front"></div><div class="flap"></div><div class="seal">♡</div></div>
+ <button id="open">Open Your Letter ♡</button>
+</section>
+
+<section id="letter">
+ <p class="script">A Letter From Cici</p>
+ <article class="sheet" id="sheet">
+<div id="words">Happy Mother's Day, Mama. 🤍
+
+Ma, first of all, I just wanna say that I'm really, really sorry for every mistake I've made. Maaf ya Ma, karena Cici masih sering nggak nurut sama Mama, masih suka bantah, masih suka jawab dengan nada yang mungkin nggak enak didengar. Bahkan kadang masih suka ngasih muka yang nggak enak setiap kali Mama negur atau ngasih tahu Cici sesuatu. I know sometimes my attitude can be frustrating, and I'm sorry kalau selama ini Cici sering bikin Mama capek atau bahkan sedih karena sikap Cici sendiri.
+
+I know that most of the time Mama cuma pengen yang terbaik buat Cici. Mama ngasih tahu, ngingetin, bahkan marahin Cici pasti ada alasannya. But sometimes instead of listening and understanding, Cici malah lebih milih buat kesel, bantah, atau bahkan pura-pura nggak denger. Padahal kalau dipikir-pikir lagi, Mama cuma lagi berusaha jadi orang tua yang baik buat Cici.
+
+Ma, Cici tahu Cici masih jauh dari kata anak yang baik. Sometimes I'm stubborn, gampang kesel, and mungkin susah banget buat dikasih tahu. Kadang Cici juga nggak sadar kalau kata-kata atau sikap Cici bisa nyakitin perasaan Mama. Maybe Cici nggak selalu bisa nunjukin rasa sayang Cici dengan cara yang benar, but please know that it doesn't mean I love you any less.
+
+Thank you for everything, Ma. For every little thing you do, for all the sacrifices, all the reminders, all the worries, and all the prayers. Thank you karena Mama selalu berusaha ngasih yang terbaik buat Cici, bahkan untuk hal-hal kecil yang mungkin selama ini Cici anggap biasa aja. I know I don't always say thank you, and sometimes I even forget to appreciate things that I should be grateful for.
+
+Cici mungkin nggak selalu bisa bilang secara langsung betapa bersyukurnya Cici punya Mama. Tapi Cici bener-bener bersyukur. Thank you for always taking care of me, worrying about me, and being there even when I'm not at my best. Semoga suatu hari nanti Cici bisa bikin Mama bangga dan bisa balas semua kebaikan Mama, walaupun Cici tahu semua yang Mama lakuin nggak akan pernah bisa benar-benar terbalas.
+
+I'm still learning, Ma. Cici masih belajar buat jadi anak yang lebih baik, belajar buat lebih ngerti Mama, belajar buat nggak selalu ngedepanin ego sendiri, and hopefully belajar buat lebih menghargai setiap hal yang Mama lakuin. Cici nggak bisa janji bakal langsung jadi anak yang sempurna setelah ini, but I really wanna try to be better, little by little.
+
+And one more thing, Ma. Even when we argue, even when Cici looks annoyed, even when Cici doesn't say much, please never think that Cici doesn't love you. Sometimes Cici just doesn't know how to express everything properly. But deep down, Cici loves you so, so much.
+
+I'm sorry for every time I made you feel unappreciated. Maaf kalau Cici masih sering bikin Mama kecewa. And thank you for loving Cici even when Cici isn't always easy to understand.
+
+Happy Mother's Day, Mama. I hope you always know how much you mean to me. Thank you for being my home, my comfort, and one of the biggest blessings in my life.
+
+I love you so much, Ma. More than words can ever explain. Always your little girl, Cici. 🤍 🤍</div>
+  <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#rose"/></svg>
+ </article>
+ <button class="plain" id="font" aria-pressed="false">Easier-to-read lettering</button>
+</section>
+
+<section id="reminder">
+ <p class="script">a little reminder</p>
+ <blockquote>"Ma, no matter how old I get, I'll always be your little girl."</blockquote>
+ <svg id="bouquet" viewBox="0 0 360 380" role="img" aria-label="A bouquet of roses tied with a ribbon"></svg>
+</section>
+
+<section id="end">
+ <h2>"Thank you for being my home, Mama."</h2>
+ <p class="sign">With all my love,<br>Your Cici ♡</p>
+ <button id="again">Read it again ♡</button>
+</section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<script>
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* roses, drawn petal by petal */
+const petal=(a,r,w,fill)=>`<path transform="rotate(${a})" d="M0 0C${-w} ${-r*.35} ${-w} ${-r} 0 ${-r*.92}C${w} ${-r} ${w} ${-r*.35} 0 0Z" fill="${fill}" stroke="#8e4f59" stroke-opacity=".35" stroke-width=".8"/>`;
+let rose='';
+[[6,44,30,'#edc9c6',0],[5,34,25,'#e0adad',36],[5,25,19,'#d09196',5],[4,16,13,'#bd777e',50]].forEach(([n,r,w,f,o])=>{for(let i=0;i<n;i++)rose+=petal(o+i*360/n,r,w,f)});
+rose+='<circle r="7" fill="#a9606a"/><path d="M-4 1C-4-5 5-5 4 1S-2 5-1 0S3-1 1 1" fill="none" stroke="#f0d3d0" stroke-width="1.2"/>';
+$('defs').innerHTML=`<g id="rose">${rose}</g><path id="leaf" d="M0 0C12-16 34-14 46 0C34 14 12 16 0 0ZM0 0H34" fill="#8d9477" stroke="#6f775c" stroke-width=".8"/>`;
+const R=(x,y,s,r=0)=>`<use href="#rose" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`;
+const L=(x,y,r,s=1)=>`<use href="#leaf" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`;
+document.querySelectorAll('.corner').forEach(c=>c.innerHTML=
+ '<path d="M8 190C10 100 55 40 190 10" fill="none" stroke="#8d9477" stroke-width="2"/>'+L(20,130,20)+L(32,100,-80,.8)+L(105,38,45)+L(120,30,-30,.8)+L(70,70,70)+R(46,48,1)+R(105,22,.5,30)+R(20,102,.55,70));
+const heads=[[180,88,1.05],[105,118,.9],[255,115,.92],[140,160,.85],[222,168,.82],[72,180,.55],[292,182,.55]];
+$('bouquet').innerHTML='<g class="sway">'+
+ heads.map(([x,y])=>`<path d="M${x} ${y}Q${(x+180)/2} 230 180 275Q${180-(x-180)*.25} 320 ${180-(x-180)*.35} 360" fill="none" stroke="#7f886a" stroke-width="3"/>`).join('')+
+ L(120,215,200,1.4)+L(240,215,-20,1.4)+L(95,150,215)+L(265,150,-35)+L(180,135,-100)+
+ heads.map(([x,y,s],i)=>R(x,y,s,i*25)).join('')+
+ '<g fill="#b9737a"><path d="M180 275C130 245 115 300 180 281C245 300 230 245 180 275Z"/><path d="M175 280L142 345L158 338L165 353L184 283ZM185 280L218 340L202 336L196 351L176 283Z"/><circle cx="180" cy="278" r="9" fill="#8e4f59"/></g></g>';
+
+/* open the letter */
+const env=$('env'),sheet=$('sheet');
+let opening=false;
+$('open').onclick=()=>{
+ if(opening)return; opening=true; env.classList.add('open');
+ setTimeout(()=>{$('letter').scrollIntoView({behavior:calm?'auto':'smooth'});sheet.classList.remove('unfold');void sheet.offsetWidth;sheet.classList.add('unfold');opening=false},calm?0:1500);
+};
+const toTop=()=>{env.classList.remove('open');scrollTo({top:0,behavior:calm?'auto':'smooth'})};
+$('top').onclick=toTop;
+$('again').onclick=()=>$('letter').scrollIntoView({behavior:calm?'auto':'smooth'});
+addEventListener('scroll',()=>{$('top').hidden=scrollY<innerHeight*.6},{passive:true});
+$('font').onclick=e=>{const on=sheet.classList.toggle('serif');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Handwritten lettering':'Easier-to-read lettering'};
+
+/* original music-box lullaby, synthesised so no audio file is needed */
+let ac,gain,timer,step=0,next=0;
+const tune=[76,79,84,83,79,0,81,84,88,86,84,0,77,81,84,83,81,79,76,79,74,72,0,0];
+const bass={0:48,6:45,12:41,18:43};
+function note(m,t,v){const f=440*2**((m-69)/12);[[1,v],[3,v*.12]].forEach(([h,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+2);o.connect(g).connect(gain);o.start(t);o.stop(t+2.1)})}
+function play(){while(next<ac.currentTime+.3){const i=step%tune.length;if(tune[i])note(tune[i],next,.12);if(bass[i])note(bass[i],next,.09);next+=.46;step++}}
+$('music').onclick=e=>{
+ const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';
+ try{
+  if(on){ac=new (window.AudioContext||window.webkitAudioContext)();gain=ac.createGain();gain.connect(ac.destination);ac.resume();next=ac.currentTime+.05;step=0;play();timer=setInterval(play,100)}
+  else{clearInterval(timer);ac.close()}
+  b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Pause background music':'Play background music');
+ }catch(err){b.title='Music is not supported on this device'}
+};
+
+/* drifting petals and sparkles */
+if(!calm){
+ const c=$('petals'),x=c.getContext('2d');let W,H;
+ const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();addEventListener('resize',size);
+ const P=Array.from({length:innerWidth<600?14:26},(_,i)=>({x:Math.random()*W,y:Math.random()*H,s:5+Math.random()*7,v:.25+Math.random()*.5,p:Math.random()*7,star:i%4===0}));
+ let last=0;
+ (function draw(t=0){const d=Math.min((t-last)/16.7,3);last=t;x.clearRect(0,0,W,H);
+  for(const p of P){p.p+=.015*d;p.y+=(p.star?.12:p.v)*d;p.x+=Math.sin(p.p)*.4*d;if(p.y>H+15){p.y=-15;p.x=Math.random()*W}
+   x.save();x.translate(p.x,p.y);
+   if(p.star){x.globalAlpha=.25+.35*Math.abs(Math.sin(p.p*3));x.fillStyle='#c29a62';x.beginPath();for(let i=0;i<8;i++){const r=i%2?1.2:p.s*.55;x.lineTo(Math.cos(i*Math.PI/4)*r,Math.sin(i*Math.PI/4)*r)}x.fill()}
+   else{x.rotate(p.p);x.scale(1,.35+.65*Math.abs(Math.cos(p.p*1.7)));x.globalAlpha=.55;x.fillStyle='#dda3a6';x.beginPath();x.moveTo(0,p.s);x.bezierCurveTo(-p.s*1.3,0,-p.s*.6,-p.s,0,-p.s*.5);x.bezierCurveTo(p.s*.6,-p.s,p.s*1.3,0,0,p.s);x.fill()}
+   x.restore()}
+  requestAnimationFrame(draw)})();
+}
+</script>
+
+</body>
+</html>
